@@ -1,0 +1,94 @@
+:host { display: contents; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font);
+  font-weight: var(--fw-semibold);
+  border-radius: var(--r-md);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background var(--t-fast), border-color var(--t-fast),
+              opacity var(--t-fast), transform var(--t-fast);
+  position: relative;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+
+  &:active:not(:disabled) { transform: scale(0.975); }
+
+  &:disabled {
+    opacity: 0.38;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  /* Sizes */
+  &--sm {
+    height: var(--h-btn-sm);
+    padding: 0 14px;
+    font-size: var(--text-sm);
+    border-radius: var(--r-sm);
+  }
+  &--md {
+    height: var(--h-btn-md);
+    padding: 0 20px;
+    font-size: var(--text-md);
+  }
+  &--lg {
+    height: var(--h-btn-lg);
+    padding: 0 24px;
+    font-size: var(--text-lg);
+  }
+
+  /* Variants */
+  &--primary {
+    background: var(--brand);
+    color: #fff;
+    &:hover:not(:disabled) { background: var(--brand-hover); }
+    &:active:not(:disabled) { background: var(--brand-active); }
+  }
+  &--secondary {
+    background: var(--elevated);
+    color: var(--t1);
+    border-color: var(--border);
+    &:hover:not(:disabled) { background: var(--surface); border-color: var(--border-strong); }
+  }
+  &--ghost {
+    background: transparent;
+    color: var(--t2);
+    &:hover:not(:disabled) { background: var(--elevated); color: var(--t1); }
+  }
+  &--danger {
+    background: var(--error-subtle);
+    color: var(--error);
+    border-color: rgba(220, 38, 38, 0.25);
+    &:hover:not(:disabled) { background: rgba(220, 38, 38, 0.15); }
+  }
+
+  /* Modifiers */
+  &--full { width: 100%; }
+  &--loading { cursor: wait; }
+}
+
+/* Spinner */
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  animation: spin 0.65s linear infinite;
+  position: absolute;
+
+  .btn--secondary &, .btn--ghost & {
+    border-color: rgba(255, 255, 255, 0.12);
+    border-top-color: var(--t1);
+  }
+}
+
+.btn__label--hidden { visibility: hidden; }
+
+@keyframes spin { to { transform: rotate(360deg); } }

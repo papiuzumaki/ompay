@@ -1,0 +1,228 @@
+.login {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ── Hero ────────────────────────────── */
+.hero {
+  position: relative;
+  flex: 1;
+  min-height: 52vh;
+  background-image: url('/assets/images/om-background.jpg');
+  background-size: cover;
+  background-position: center top;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(0, 0, 0, 0.50) 0%,
+    rgba(0, 0, 0, 0.65) 55%,
+    rgba(0, 0, 0, 0.88) 100%
+  );
+  pointer-events: none;
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: max(52px, env(safe-area-inset-top, 52px)) var(--s5) var(--s8);
+  overflow: hidden;
+}
+
+/* ── Orange Money logo ───────────────── */
+.om-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: auto;
+}
+
+.om-logo__icons {
+  width: 90px;
+  height: auto;
+  mix-blend-mode: screen;
+  flex-shrink: 0;
+}
+
+.om-logo__text {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+.om-logo__orange { color: var(--brand); }
+.om-logo__white  { color: #fff; }
+
+/* ── Slides ──────────────────────────── */
+.slides-wrapper {
+  overflow: hidden;
+  width: 100%;
+}
+
+.slides-track {
+  display: flex;
+  transition: transform var(--t-slow);
+  will-change: transform;
+}
+
+.slide {
+  min-width: 100%;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding-top: var(--s4);
+}
+
+.slide__title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+}
+
+.slide__highlight { color: var(--brand); }
+
+.slide__desc {
+  font-size: var(--text-base);
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.58;
+  max-width: 300px;
+}
+
+/* ── Form sheet ──────────────────────── */
+.form-sheet {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  border-radius: 28px 28px 0 0;
+  margin-top: -28px;
+  padding: var(--s5) var(--s5) max(var(--s8), env(safe-area-inset-bottom, var(--s8)));
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+}
+
+/* ── Dots ────────────────────────────── */
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--s2);
+  padding-top: var(--s2);
+  padding-bottom: var(--s1);
+}
+
+.dot {
+  height: 8px;
+  width: 8px;
+  border-radius: var(--r-full);
+  background: var(--border-strong);
+  border: 2px solid var(--border-strong);
+  padding: 0;
+  cursor: pointer;
+  transition: width var(--t-base), background var(--t-base);
+
+  &--active {
+    width: 24px;
+    background: var(--brand);
+    border-color: var(--brand);
+  }
+}
+
+/* ── Form header ─────────────────────── */
+.form-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  text-align: center;
+}
+
+.form-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-bold);
+  color: var(--t1);
+  letter-spacing: -0.025em;
+  line-height: var(--lh-tight);
+}
+
+.form-subtitle {
+  font-size: var(--text-base);
+  color: var(--t2);
+  line-height: var(--lh-snug);
+}
+
+/* ── Field ───────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+
+.phone-row {
+  display: flex;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.country-chip {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  height: var(--h-input);
+  padding: 0 var(--s3);
+  background: var(--elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  white-space: nowrap;
+  flex-shrink: 0;
+  user-select: none;
+
+  .flag      { font-size: 16px; line-height: 1; }
+  .dial-code { font-size: var(--text-md); font-weight: var(--fw-medium); color: var(--t1); }
+  .chip-arrow { font-size: 10px; color: var(--t2); margin-left: 2px; }
+}
+
+.phone-input {
+  flex: 1;
+  height: var(--h-input);
+  padding: 0 var(--s4);
+  background: var(--elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  font-size: var(--text-md);
+  font-family: var(--font);
+  color: var(--t1);
+  transition: border-color var(--t-fast);
+  letter-spacing: 0.02em;
+
+  &::placeholder { color: var(--t3); }
+  &:focus        { border-color: var(--brand); outline: none; }
+  &--error       { border-color: var(--error); }
+}
+
+.field-error {
+  font-size: var(--text-sm);
+  color: var(--error);
+  line-height: var(--lh-snug);
+}
+
+/* ── Copyright ───────────────────────── */
+.copyright {
+  font-size: var(--text-xs);
+  color: var(--t3);
+  text-align: center;
+  line-height: var(--lh-normal);
+}

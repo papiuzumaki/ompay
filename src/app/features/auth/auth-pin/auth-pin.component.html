@@ -1,0 +1,84 @@
+<div class="page">
+
+  <!-- ── Hero (background photo strip) ── -->
+  <div class="hero" aria-hidden="true">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <div class="om-logo">
+        <img src="assets/images/om-logo-black.png" alt="" class="om-logo__icons"/>
+        <span class="om-logo__text">
+          <span class="om-logo__orange">Orange</span
+          ><span class="om-logo__white"> Money</span>
+        </span>
+      </div>
+      <p class="hero__slide"><span class="hero__highlight">Transférer</span> de l'argent</p>
+    </div>
+  </div>
+
+  <!-- ── Form sheet ──────────────────── -->
+  <div class="form-sheet">
+
+    <!-- Main content group -->
+    <div class="content-group">
+
+      <!-- OM logo centered -->
+      <div class="logo-wrap">
+        <img
+          src="assets/images/om-logo-black.png"
+          alt="Orange Money"
+          class="logo-img"
+        />
+      </div>
+
+      <!-- Message -->
+      <p class="pin-msg">
+        SMS d'authentification vérifié !<br>
+        Veuillez saisir votre code secret Orange Money !
+      </p>
+
+      <!-- PIN dots -->
+      <div
+        class="dots-row"
+        [class.dots-row--shake]="shaking()"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        @for (filled of dots; track $index) {
+          <div class="pin-dot" [class.pin-dot--filled]="filled"></div>
+        }
+      </div>
+
+      @if (errorMsg()) {
+        <p class="pin-error" role="alert">{{ errorMsg() }}</p>
+      }
+
+      <!-- 4×3 Keypad -->
+      <div class="keypad" role="group" aria-label="Clavier numérique">
+        @for (key of keys; track $index) {
+          <button
+            class="key"
+            [class.key--del]="key === 'del'"
+            [class.key--back]="key === 'back'"
+            (click)="pressKey(key)"
+            [attr.aria-label]="key === 'back' ? 'Effacer' : key === 'del' ? 'Tout effacer' : key"
+          >
+            @if (key === 'back') {
+              <om-icon name="backspace" [size]="22"></om-icon>
+            } @else if (key === 'del') {
+              <om-icon name="trash" [size]="22"></om-icon>
+            } @else {
+              {{ key }}
+            }
+          </button>
+        }
+      </div>
+
+    </div>
+
+    <!-- Fermer -->
+    <button class="btn-fermer" (click)="close()" aria-label="Fermer">
+      Fermer
+    </button>
+
+  </div>
+</div>

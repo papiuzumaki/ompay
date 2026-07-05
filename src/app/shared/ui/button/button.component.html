@@ -1,0 +1,16 @@
+<button
+  [type]="type"
+  [disabled]="disabled || loading"
+  [attr.aria-label]="ariaLabel || null"
+  [attr.aria-busy]="loading || null"
+  [class]="'btn btn--' + variant + ' btn--' + size"
+  [class.btn--full]="fullWidth"
+  [class.btn--loading]="loading"
+>
+  @if (loading) {
+    <span class="btn__spinner" aria-hidden="true"></span>
+  }
+  <span class="btn__label" [class.btn__label--hidden]="loading">
+    <ng-content></ng-content>
+  </span>
+</button>

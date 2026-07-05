@@ -1,0 +1,181 @@
+<div class="home">
+
+  <!-- ── Drawer ─────────────────────────── -->
+  @if (drawerOpen()) {
+    <app-drawer (close)="toggleDrawer()" />
+  }
+
+  <!-- ── Header ────────────────────────── -->
+  <header class="header">
+    <div class="header-left">
+      <button class="menu-btn" (click)="toggleDrawer()" aria-label="Ouvrir le menu">
+        <om-icon name="menu" [size]="22"></om-icon>
+      </button>
+      <p class="greeting">Bonjour <span class="greeting__name">{{ auth.user()?.name?.split(' ')?.at(0) }}</span></p>
+      <div class="balance-row">
+        <span class="balance-text">
+          @if (wallet.balanceVisible()) {
+            {{ wallet.formatBalance(wallet.balance()) }}
+          } @else {
+            *******
+          }
+          FCFA
+        </span>
+        <button
+          class="eye-btn"
+          (click)="wallet.toggleBalance()"
+          [attr.aria-label]="wallet.balanceVisible() ? 'Masquer' : 'Afficher'"
+        >
+          <om-icon [name]="wallet.balanceVisible() ? 'eye-off' : 'eye'" [size]="16"></om-icon>
+        </button>
+      </div>
+    </div>
+
+    <!-- QR Code block -->
+    <div class="qr-block" aria-label="Mon QR Code">
+      <svg viewBox="0 0 21 21" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" class="qr-svg">
+        <rect width="21" height="21" fill="white"/>
+        <!-- TL finder -->
+        <rect x="0" y="0" width="7" height="7" fill="black"/><rect x="1" y="1" width="5" height="5" fill="white"/><rect x="2" y="2" width="3" height="3" fill="black"/>
+        <!-- TR finder -->
+        <rect x="14" y="0" width="7" height="7" fill="black"/><rect x="15" y="1" width="5" height="5" fill="white"/><rect x="16" y="2" width="3" height="3" fill="black"/>
+        <!-- BL finder -->
+        <rect x="0" y="14" width="7" height="7" fill="black"/><rect x="1" y="15" width="5" height="5" fill="white"/><rect x="2" y="16" width="3" height="3" fill="black"/>
+        <!-- Timing H -->
+        <rect x="8" y="6" width="1" height="1" fill="black"/><rect x="10" y="6" width="1" height="1" fill="black"/><rect x="12" y="6" width="1" height="1" fill="black"/>
+        <!-- Timing V -->
+        <rect x="6" y="8" width="1" height="1" fill="black"/><rect x="6" y="10" width="1" height="1" fill="black"/><rect x="6" y="12" width="1" height="1" fill="black"/>
+        <!-- Data cells -->
+        <rect x="7" y="7" width="1" height="1" fill="black"/>
+        <rect x="8" y="8" width="2" height="1" fill="black"/><rect x="11" y="8" width="1" height="1" fill="black"/><rect x="13" y="8" width="1" height="1" fill="black"/>
+        <rect x="8" y="9" width="1" height="1" fill="black"/><rect x="10" y="9" width="2" height="1" fill="black"/>
+        <rect x="9" y="10" width="1" height="1" fill="black"/><rect x="11" y="10" width="2" height="1" fill="black"/>
+        <rect x="8" y="11" width="2" height="1" fill="black"/><rect x="12" y="11" width="1" height="1" fill="black"/>
+        <rect x="8" y="12" width="1" height="1" fill="black"/><rect x="10" y="12" width="1" height="1" fill="black"/><rect x="12" y="12" width="1" height="1" fill="black"/>
+        <rect x="7" y="13" width="1" height="1" fill="black"/><rect x="9" y="13" width="2" height="1" fill="black"/>
+        <rect x="14" y="7" width="2" height="1" fill="black"/><rect x="17" y="7" width="1" height="1" fill="black"/><rect x="19" y="7" width="1" height="1" fill="black"/>
+        <rect x="14" y="8" width="1" height="1" fill="black"/><rect x="16" y="8" width="2" height="1" fill="black"/>
+        <rect x="15" y="9" width="1" height="1" fill="black"/><rect x="18" y="9" width="2" height="1" fill="black"/>
+        <rect x="14" y="10" width="2" height="1" fill="black"/><rect x="17" y="10" width="1" height="1" fill="black"/>
+        <rect x="14" y="11" width="1" height="1" fill="black"/><rect x="16" y="11" width="1" height="1" fill="black"/><rect x="19" y="11" width="1" height="1" fill="black"/>
+        <rect x="15" y="12" width="2" height="1" fill="black"/><rect x="18" y="12" width="1" height="1" fill="black"/>
+        <rect x="7" y="14" width="1" height="1" fill="black"/><rect x="9" y="14" width="2" height="1" fill="black"/><rect x="12" y="14" width="1" height="1" fill="black"/>
+        <rect x="8" y="15" width="1" height="1" fill="black"/><rect x="11" y="15" width="1" height="1" fill="black"/><rect x="13" y="15" width="1" height="1" fill="black"/>
+        <rect x="7" y="16" width="2" height="1" fill="black"/><rect x="10" y="16" width="2" height="1" fill="black"/>
+        <rect x="8" y="17" width="1" height="1" fill="black"/><rect x="11" y="17" width="1" height="1" fill="black"/><rect x="13" y="17" width="1" height="1" fill="black"/>
+        <rect x="7" y="18" width="1" height="1" fill="black"/><rect x="9" y="18" width="2" height="1" fill="black"/><rect x="12" y="18" width="2" height="1" fill="black"/>
+        <rect x="8" y="19" width="1" height="1" fill="black"/><rect x="10" y="19" width="1" height="1" fill="black"/>
+        <rect x="7" y="20" width="1" height="1" fill="black"/><rect x="9" y="20" width="1" height="1" fill="black"/><rect x="11" y="20" width="2" height="1" fill="black"/>
+      </svg>
+    </div>
+  </header>
+
+  <main class="content">
+
+    <!-- ── Operation card ────────────────── -->
+    <section class="op-card">
+
+      <!-- Decoration top-right -->
+      <img src="assets/images/om-logo-black.png" alt="" class="op-card__deco" aria-hidden="true"/>
+
+      <!-- Radio tabs -->
+      <div class="radio-tabs">
+        <label class="radio-tab">
+          <input
+            type="radio"
+            name="op-mode"
+            [value]="'payer'"
+            [checked]="mode === 'payer'"
+            (change)="setMode('payer')"
+          />
+          <span class="radio-tab__label">Payer</span>
+        </label>
+        <label class="radio-tab">
+          <input
+            type="radio"
+            name="op-mode"
+            [value]="'transferer'"
+            [checked]="mode === 'transferer'"
+            (change)="setMode('transferer')"
+          />
+          <span class="radio-tab__label">Transférer</span>
+        </label>
+        <span class="radio-badge">OM</span>
+      </div>
+
+      <!-- Fields -->
+      <div class="op-fields">
+        <div class="field-with-scan">
+          <div class="field-stack">
+            <input
+              type="tel"
+              class="field-input"
+              [(ngModel)]="receiverPhone"
+              [placeholder]="mode === 'payer' ? 'Saisir le numéro/code march...' : 'Saisir le numéro bénéficiaire'"
+              autocomplete="tel"
+            />
+            <input
+              type="text"
+              inputmode="decimal"
+              class="field-input"
+              [(ngModel)]="amount"
+              placeholder="Saisir le montant"
+            />
+          </div>
+          <button class="scan-box" (click)="triggerScan()" aria-label="Scanner un code">
+            <om-icon name="camera" [size]="22"></om-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (errorMsg()) {
+        <p class="op-error" role="alert">{{ errorMsg() }}</p>
+      }
+
+      <button class="btn-valider" [disabled]="processing()" (click)="onValider()">
+        Valider
+      </button>
+
+    </section>
+
+    <!-- ── Max it ──────────────────────── -->
+    <div class="maxit-section">
+      <p class="maxit-label">Pour toute autre opération</p>
+      <button class="maxit-btn" aria-label="Accéder à Max it">
+        <span class="maxit-badge">Max it</span>
+        <span class="maxit-text">Accéder à Max it</span>
+      </button>
+    </div>
+
+    <!-- ── Historique ─────────────────── -->
+    <section class="history">
+      <div class="history-head">
+        <h2 class="history-title">Historique</h2>
+        <button class="refresh-btn" aria-label="Actualiser">
+          <om-icon name="arrow-down" [size]="18"></om-icon>
+        </button>
+      </div>
+
+      <ul class="tx-list" role="list">
+        @for (tx of recentTransactions; track tx.id) {
+          <li class="tx-item">
+            <div class="tx-icon">
+              <om-icon name="phone" [size]="18"></om-icon>
+            </div>
+            <div class="tx-body">
+              <p class="tx-label">{{ tx.label }}</p>
+              <p class="tx-phone">{{ stripPhone(tx.phone) }}</p>
+            </div>
+            <div class="tx-meta">
+              <p class="tx-amount" [class.tx-amount--credit]="tx.type === 'credit'">
+                {{ tx.type === 'credit' ? '+' : '-' }} {{ wallet.formatBalance(tx.amount) }} CFA
+              </p>
+              <p class="tx-date">{{ tx.date }}</p>
+            </div>
+          </li>
+        }
+      </ul>
+    </section>
+
+  </main>
+</div>

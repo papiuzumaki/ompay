@@ -1,0 +1,200 @@
+.page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* ── Hero strip ──────────────────────── */
+.hero {
+  position: relative;
+  height: 180px;
+  flex-shrink: 0;
+  background-image: url('/assets/images/om-background.jpg');
+  background-size: cover;
+  background-position: center 20%;
+  overflow: hidden;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(0,0,0,.52) 0%, rgba(0,0,0,.72) 100%);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: max(44px, env(safe-area-inset-top, 44px)) var(--s5) var(--s4);
+}
+
+.om-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.om-logo__icons {
+  width: 56px;
+  height: auto;
+  mix-blend-mode: screen;
+}
+
+.om-logo__text { font-size: 18px; font-weight: 700; line-height: 1; }
+.om-logo__orange { color: var(--brand); }
+.om-logo__white  { color: #fff; }
+
+.hero__slide {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.hero__highlight { color: var(--brand); }
+
+/* ── Form sheet ──────────────────────── */
+.form-sheet {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  background: var(--bg);
+  border-radius: 24px 24px 0 0;
+  margin-top: -24px;
+  padding: var(--s5) var(--s5) max(var(--s5), env(safe-area-inset-bottom, var(--s5)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.content-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s4);
+  width: 100%;
+}
+
+/* ── Logo centered ───────────────────── */
+.logo-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.logo-img {
+  width: 130px;
+  height: auto;
+  mix-blend-mode: screen;
+}
+
+/* ── Message ─────────────────────────── */
+.pin-msg {
+  font-size: var(--text-base);
+  color: var(--t1);
+  text-align: center;
+  line-height: 1.55;
+  max-width: 280px;
+}
+
+/* ── Dots ────────────────────────────── */
+.dots-row {
+  display: flex;
+  gap: var(--s5);
+
+  &--shake { animation: shake var(--t-slow); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+
+.pin-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--r-full);
+  background: var(--elevated);
+  border: 2px solid var(--border-strong);
+  transition: background var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+
+  &--filled {
+    background: var(--brand);
+    border-color: var(--brand);
+    transform: scale(1.1);
+  }
+}
+
+.pin-error {
+  font-size: var(--text-sm);
+  color: var(--error);
+  font-weight: var(--fw-medium);
+  margin-top: calc(-1 * var(--s2));
+}
+
+/* ── Keypad 4×3 ──────────────────────── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  width: 100%;
+  max-width: 340px;
+}
+
+.key {
+  aspect-ratio: 1;
+  border-radius: var(--r-full);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--t1);
+  font-size: var(--text-2xl);
+  font-weight: var(--fw-semibold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t-fast), transform var(--t-fast);
+  letter-spacing: -0.01em;
+
+  &:active { transform: scale(0.90); }
+
+  &--back {
+    background: var(--elevated);
+    color: var(--t2);
+    font-size: var(--text-lg);
+
+    &:active { background: var(--border); }
+  }
+
+  &--del {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+
+    &:active { background: var(--brand-hover); }
+  }
+}
+
+/* ── Fermer button ───────────────────── */
+.btn-fermer {
+  width: 100%;
+  max-width: 340px;
+  height: var(--h-btn-lg);
+  border-radius: var(--r-md);
+  background: transparent;
+  border: 1.5px solid var(--border-strong);
+  color: var(--t2);
+  font-size: var(--text-base);
+  font-weight: var(--fw-medium);
+  font-family: var(--font);
+  transition: border-color var(--t-fast), color var(--t-fast);
+  margin-top: var(--s4);
+
+  &:hover { border-color: var(--t2); color: var(--t1); }
+  &:active { transform: scale(0.98); }
+}

@@ -1,0 +1,108 @@
+<div class="login">
+
+  <!-- ── Hero / Carousel ──────────────── -->
+  <section class="hero" role="region" aria-label="Présentation OM Pay">
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+
+      <!-- Logo Orange Money -->
+      <div class="om-logo">
+        <img
+          src="assets/images/om-logo-black.png"
+          alt="Orange Money"
+          class="om-logo__icons"
+        />
+        <span class="om-logo__text" aria-hidden="true">
+          <span class="om-logo__orange">Orange</span
+          ><span class="om-logo__white"> Money</span>
+        </span>
+      </div>
+
+      <!-- Slides -->
+      <div class="slides-wrapper">
+        <div
+          class="slides-track"
+          [style.transform]="'translateX(-' + slide() * 100 + '%)'"
+          aria-live="polite"
+        >
+          @for (s of slides; track s.highlight) {
+            <div class="slide">
+              <h2 class="slide__title">
+                <span class="slide__highlight">{{ s.highlight }}</span>{{ s.rest }}
+              </h2>
+              <p class="slide__desc">{{ s.description }}</p>
+            </div>
+          }
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Form sheet ────────────────────── -->
+  <div class="form-sheet">
+
+    <!-- Dots (carousel indicators) -->
+    <div class="dots" role="tablist">
+      @for (s of slides; track s.highlight; let i = $index) {
+        <button
+          class="dot"
+          [class.dot--active]="slide() === i"
+          role="tab"
+          [attr.aria-selected]="slide() === i"
+          [attr.aria-label]="'Diapositive ' + (i + 1)"
+          (click)="goToSlide(i)"
+        ></button>
+      }
+    </div>
+
+    <!-- Title & subtitle -->
+    <div class="form-header">
+      <h1 class="form-title">Bienvenue sur OM Pay !</h1>
+      <p class="form-subtitle">Entrez votre numéro mobile pour vous connecter</p>
+    </div>
+
+    <!-- Phone field -->
+    <div class="field-group">
+      <div class="phone-row">
+        <div class="country-chip" aria-label="Sénégal +221">
+          <span class="flag">🇸🇳</span>
+          <span class="dial-code">+221</span>
+          <span class="chip-arrow" aria-hidden="true">▾</span>
+        </div>
+        <input
+          id="phone-input"
+          type="tel"
+          class="phone-input"
+          [(ngModel)]="phone"
+          placeholder="Saisir mon numéro"
+          maxlength="9"
+          autocomplete="tel"
+          [class.phone-input--error]="error()"
+          (keyup.enter)="onLogin()"
+          aria-label="Numéro de téléphone"
+        />
+      </div>
+
+      @if (error()) {
+        <p class="field-error" role="alert">{{ error() }}</p>
+      }
+    </div>
+
+    <om-button
+      variant="primary"
+      size="lg"
+      [fullWidth]="true"
+      [loading]="loading()"
+      (click)="onLogin()"
+    >
+      Se connecter
+    </om-button>
+
+    <p class="copyright">
+      © Copyright - Orange Money Group, tous droits réservés
+    </p>
+
+  </div>
+</div>
